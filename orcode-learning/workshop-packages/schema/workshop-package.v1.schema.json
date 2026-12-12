@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://orcode.local/schemas/workshop-package.v1.schema.json",
+  "title": "ORCODE Workshop Curriculum Package",
+  "description": "Versioned authoring contract for manually prepared curriculum and Workshop content. It is not a student upload format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "curriculum"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "curriculum": { "$ref": "#/definitions/curriculum" }
+  },
+  "definitions": {
+    "stableId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "localizedText": {
+      "type": "object", "minProperties": 1, "maxProperties": 2, "additionalProperties": false,
+      "properties": { "ar": { "type": "string", "minLength": 1, "maxLength": 12000 }, "en": { "type": "string", "minLength": 1, "maxLength": 12000 } }
+    },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["draft", "in-review", "approved", "rejected"] },
+        "reviewer": { "type": "string", "maxLength": 160 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string", "maxLength": 4000 }
+      }
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "title", "edition", "chapter", "pages"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "type": { "const": "book" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "author": { "type": "string", "maxLength": 300 },
+        "edition": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "chapter": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "pages": { "type": "object", "additionalProperties": false, "required": ["start", "end"], "properties": { "start": { "type": "integer", "minimum": 1 }, "end": { "type": "integer", "minimum": 1 } } },
+        "isbn": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "sourceRefs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/stableId" }, "maxItems": 30 },
+    "authoredText": {
+      "type": "object", "additionalProperties": false, "required": ["text", "sourceRefs"],
+      "properties": { "text": { "$ref": "#/definitions/localizedText" }, "sourceRefs": { "$ref": "#/definitions/sourceRefs" } }
+    },
+    "contentSection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "position", "review"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "title": { "$ref": "#/definitions/localizedText" },
+        "position": { "type": "integer", "minimum": 0 },
+        "sourceText": { "$ref": "#/definitions/authoredText" },
+        "teachingExplanation": { "$ref": "#/definitions/authoredText" },
+        "review": { "$ref": "#/definitions/review" }
+      },
+      "anyOf": [{ "required": ["sourceText"] }, { "required": ["teachingExplanation"] }]
+    },
+    "task": {
+      "type": "object", "additionalProperties": false,
+      "required": ["prompt", "requirements", "completionCriteria"],
+      "properties": {
+        "prompt": { "$ref": "#/definitions/authoredText" },
+        "requirements": { "$ref": "#/definitions/authoredText" },
+        "sourceText": { "$ref": "#/definitions/authoredText" },
+        "teachingExplanation": { "$ref": "#/definitions/authoredText" },
+        "completionCriteria": { "type": "array", "maxItems": 30, "items": { "$ref": "#/definitions/localizedText" } }
+      }
+    },
+    "example": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "language", "code", "teachingExplanation", "sourceRefs"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "language": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "code": { "type": "string", "maxLength": 50000 },
+        "sourceText": { "$ref": "#/definitions/authoredText" },
+        "teachingExplanation": { "$ref": "#/definitions/authoredText" },
+        "sourceRefs": { "$ref": "#/definitions/sourceRefs" }
+      }
+    },
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "language", "frameworks", "requirements"],
+      "properties": {
+        "kind": { "enum": ["none", "cli", "web", "desktop"] },
+        "language": { "type": "string", "maxLength": 80 },
+        "languageVersion": { "type": "string", "maxLength": 80 },
+        "frameworks": { "type": "array", "maxItems": 20, "items": { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "type": "string", "minLength": 1, "maxLength": 100 }, "version": { "type": "string", "maxLength": 80 } } } },
+        "requirements": { "type": "array", "maxItems": 40, "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+        "runCommand": { "type": "string", "maxLength": 500 },
+        "notes": { "$ref": "#/definitions/localizedText" }
+      }
+    },
+    "workspace": {
+      "type": "object", "additionalProperties": false,
+      "required": ["files"],
+      "properties": {
+        "entryFile": { "type": "string", "maxLength": 240 },
+        "files": { "type": "array", "maxItems": 200, "items": { "type": "object", "additionalProperties": false, "required": ["path", "content"], "properties": { "path": { "type": "string", "minLength": 1, "maxLength": 240 }, "content": { "type": "string", "maxLength": 100000 } } } }
+      }
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["not-provided", "transcribed-from-source", "verified-by-running"] },
+        "expectedOutput": { "type": "string", "maxLength": 20000 },
+        "sourceRefs": { "$ref": "#/definitions/sourceRefs" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "runtime": { "type": "string", "maxLength": 200 },
+        "verificationNotes": { "type": "string", "maxLength": 2000 }
+      }
+    },
+    "workshop": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "position", "status", "review", "sourceRefs", "task", "examples", "environment", "workspace", "verification", "authorNotes"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "title": { "$ref": "#/definitions/localizedText" },
+        "position": { "type": "integer", "minimum": 0 },
+        "status": { "enum": ["draft", "in-review", "approved", "published", "retired"] },
+        "review": { "$ref": "#/definitions/review" },
+        "sourceRefs": { "$ref": "#/definitions/sourceRefs" },
+        "task": { "$ref": "#/definitions/task" },
+        "examples": { "type": "array", "maxItems": 40, "items": { "$ref": "#/definitions/example" } },
+        "environment": { "$ref": "#/definitions/environment" },
+        "workspace": { "$ref": "#/definitions/workspace" },
+        "verification": { "$ref": "#/definitions/verification" },
+        "authorNotes": { "type": "string", "maxLength": 4000 }
+      }
+    },
+    "unit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "position", "status", "review", "theory", "workshops"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "title": { "$ref": "#/definitions/localizedText" },
+        "position": { "type": "integer", "minimum": 0 },
+        "status": { "enum": ["draft", "in-review", "approved", "published", "retired"] },
+        "review": { "$ref": "#/definitions/review" },
+        "theory": { "type": "array", "maxItems": 200, "items": { "$ref": "#/definitions/contentSection" } },
+        "workshops": { "type": "array", "maxItems": 200, "items": { "$ref": "#/definitions/workshop" } }
+      }
+    },
+    "curriculum": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "code", "version", "title", "status", "review", "sources", "units", "authorNotes"],
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?$", "maxLength": 80 },
+        "title": { "$ref": "#/definitions/localizedText" },
+        "status": { "enum": ["draft", "in-review", "approved", "published", "retired"] },
+        "review": { "$ref": "#/definitions/review" },
+        "sources": { "type": "array", "maxItems": 500, "items": { "$ref": "#/definitions/source" } },
+        "units": { "type": "array", "maxItems": 200, "items": { "$ref": "#/definitions/unit" } },
+        "authorNotes": { "type": "string", "maxLength": 4000 }
+      }
+    }
+  }
+}

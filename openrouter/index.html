@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>ORCODE · OpenRouter Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body class="min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased selection:bg-violet-500/30">
+    <div class="pointer-events-none fixed inset-0 -z-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -right-32 -top-40 h-96 w-96 rounded-full bg-violet-700/10 blur-3xl"></div>
+      <div class="absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto min-h-screen max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+      <header class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div class="flex items-center gap-3">
+          <div class="grid h-11 w-11 place-items-center rounded-2xl border border-violet-400/30 bg-violet-500/10 text-sm font-bold tracking-tight text-violet-200 shadow-lg shadow-violet-950/30">OR</div>
+          <div>
+            <div class="text-sm font-semibold tracking-[0.18em] text-white">ORCODE</div>
+            <div class="mt-0.5 text-xs text-zinc-500">OpenRouter Test Lab</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/80 px-3 py-2 text-xs text-zinc-400">
+          <span id="status-dot" class="h-2 w-2 rounded-full bg-zinc-600"></span>
+          <span id="status-label">غير متصل</span>
+          <span class="mx-1 text-zinc-700">·</span>
+          <span>محلي على هذا الجهاز</span>
+        </div>
+      </header>
+
+      <main class="py-8 sm:py-10">
+        <section class="mb-8 max-w-3xl">
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/5 px-3 py-1.5 text-xs font-medium text-violet-200">
+            <span class="h-1.5 w-1.5 rounded-full bg-violet-300"></span>
+            مساحة تجربة مستقلة
+          </div>
+          <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">جرّب نماذج OpenRouter بنفسك</h1>
+          <p class="mt-3 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base">افحص المفتاح، اعرض النماذج المجانية المتاحة الآن، ثم اكتب رسالة تجريبية واختر النموذج الذي تريد تجربته.</p>
+        </section>
+
+        <div class="grid gap-5 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)]">
+          <div class="space-y-5">
+            <section class="rounded-2xl border border-white/10 bg-zinc-900/75 p-5 shadow-2xl shadow-black/20 sm:p-6" aria-labelledby="connection-title">
+              <div class="mb-5 flex items-start justify-between gap-3">
+                <div>
+                  <h2 id="connection-title" class="text-base font-semibold text-white">الاتصال</h2>
+                  <p class="mt-1 text-xs leading-5 text-zinc-500">المفتاح يبقى في ذاكرة هذا التبويب ولا يُحفظ.</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-black/20 p-2 text-zinc-400" aria-hidden="true">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M12 14v3"/></svg>
+                </div>
+              </div>
+
+              <label for="api-key" class="mb-2 block text-xs font-medium text-zinc-300">OpenRouter API Key</label>
+              <input id="api-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-or-v1-••••••••••••" class="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-3 font-mono text-sm text-zinc-100 outline-none transition placeholder:text-zinc-700 focus:border-violet-400/60 focus:ring-4 focus:ring-violet-500/10" />
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button id="connect-button" type="button" class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:bg-violet-400 focus:outline-none focus:ring-4 focus:ring-violet-400/20 disabled:cursor-not-allowed disabled:opacity-50">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.7 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.3-3"/></svg>
+                  <span>افحص الاتصال والنماذج</span>
+                </button>
+                <button id="clear-button" type="button" class="min-h-11 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-medium text-zinc-400 transition hover:border-white/20 hover:bg-white/5 hover:text-white focus:outline-none focus:ring-4 focus:ring-white/10">مسح</button>
+              </div>
+              <p id="connection-message" class="mt-4 hidden rounded-xl border px-3.5 py-3 text-sm leading-6" role="status" aria-live="polite"></p>
+              <div class="mt-4 flex items-start gap-2 text-[11px] leading-5 text-zinc-600">
+                <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5.2 3.4 8.4 8 10 4.6-1.6 8-4.8 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                طلب التحقق يجلب بيانات المفتاح وقائمة النماذج فقط. لا يُرسل أي شيء إلى نموذج حتى تضغط «إرسال» بنفسك.
+              </div>
+            </section>
+
+            <section class="rounded-2xl border border-white/10 bg-zinc-900/75 p-5 shadow-2xl shadow-black/20 sm:p-6" aria-labelledby="models-title">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <div>
+                  <h2 id="models-title" class="text-base font-semibold text-white">النماذج المجانية</h2>
+                  <p id="models-subtitle" class="mt-1 text-xs text-zinc-500">ستظهر القائمة بعد نجاح الاتصال</p>
+                </div>
+                <span id="model-count" class="rounded-full border border-white/10 bg-black/20 px-2.5 py-1 text-xs tabular-nums text-zinc-500">0</span>
+              </div>
+              <div id="models-empty" class="rounded-xl border border-dashed border-white/10 bg-black/10 px-4 py-7 text-center text-sm leading-6 text-zinc-600">أدخل المفتاح وافحص الاتصال لعرض الخيارات المتاحة الآن.</div>
+              <div id="models-list" class="hidden max-h-[25rem] space-y-2 overflow-y-auto pe-1"></div>
+              <p class="mt-3 text-[11px] leading-5 text-zinc-600">التوفر والحدود المجانية تتغير حسب OpenRouter ومزودي النماذج.</p>
+            </section>
+          </div>
+
+          <section class="flex min-h-[34rem] flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/75 shadow-2xl shadow-black/20" aria-labelledby="chat-title">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
+              <div>
+                <h2 id="chat-title" class="text-base font-semibold text-white">تجربة الدردشة</h2>
+                <p class="mt-1 text-xs text-zinc-500">رسالة واحدة وسياق المحادثة الحالية فقط</p>
+              </div>
+              <label class="flex items-center gap-2 text-xs text-zinc-500" for="selected-model">
+                <span>النموذج</span>
+                <select id="selected-model" disabled class="max-w-[18rem] rounded-lg border border-white/10 bg-zinc-950 px-2.5 py-2 text-xs text-zinc-300 outline-none focus:border-violet-400/60 disabled:opacity-50">
+                  <option value="">اتصل أولًا</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="chat-messages" class="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:px-6" aria-live="polite">
+              <div id="chat-empty" class="grid min-h-[20rem] place-items-center text-center">
+                <div class="max-w-sm">
+                  <div class="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl border border-violet-400/20 bg-violet-400/5 text-violet-200">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
+                  </div>
+                  <p class="text-sm font-medium text-zinc-300">جاهز للتجربة</p>
+                  <p class="mt-2 text-xs leading-6 text-zinc-600">اتصل أولًا، اختر نموذجًا مجانيًا، ثم اكتب سؤالك واضغط إرسال.</p>
+                </div>
+              </div>
+            </div>
+
+            <form id="chat-form" class="border-t border-white/10 p-4 sm:p-5">
+              <label for="prompt" class="sr-only">رسالتك للنموذج</label>
+              <textarea id="prompt" rows="3" disabled placeholder="مثال: اشرح لي مكتبة tkinter في بايثون ببساطة..." class="w-full resize-y rounded-xl border border-white/10 bg-zinc-950 px-4 py-3 text-sm leading-6 text-zinc-100 outline-none transition placeholder:text-zinc-700 focus:border-violet-400/50 focus:ring-4 focus:ring-violet-500/10 disabled:opacity-50"></textarea>
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-[11px] leading-5 text-zinc-600">استخدم أسئلة تجريبية عامة، ولا ترسل بيانات خاصة.</p>
+                <button id="send-button" type="submit" disabled class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-violet-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-400 focus:outline-none focus:ring-4 focus:ring-violet-400/20 disabled:cursor-not-allowed disabled:opacity-40">
+                  <span>إرسال</span>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg>
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <footer class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-[11px] text-zinc-600">
+          <span>ORCODE OpenRouter Lab · جلسة محلية مؤقتة</span>
+          <span>لا يتم حفظ المفتاح أو سجل الدردشة</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

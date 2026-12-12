@@ -1,0 +1,136 @@
+{
+  "private": true,
+  "name": "electron-app",
+  "version": "0.0.0",
+  "main": "lib/backend/electron-main.js",
+  "dependencies": {
+    "@theia/core": "1.76.0",
+    "@theia/editor": "1.76.0",
+    "@theia/electron": "1.76.0",
+    "@theia/filesystem": "1.76.0",
+    "@theia/markers": "1.76.0",
+    "@theia/messages": "1.76.0",
+    "@theia/monaco": "1.76.0",
+    "@theia/navigator": "1.76.0",
+    "@theia/plugin-ext-vscode": "1.76.0",
+    "@theia/preferences": "1.76.0",
+    "@theia/process": "1.76.0",
+    "@theia/task": "1.76.0",
+    "@theia/terminal": "1.76.0",
+    "@theia/vsx-registry": "1.76.0",
+    "@theia/workspace": "1.76.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "orcode-learning": "0.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@theia/cli": "1.76.0",
+    "electron": "45.1.0"
+  },
+  "scripts": {
+    "bundle": "npm run rebuild && theia build --mode development",
+    "rebuild": "theia rebuild:electron --cacheRoot ..",
+    "start": "theia start",
+    "watch": "npm run rebuild && theia build --watch --mode development"
+  },
+  "theia": {
+    "target": "electron",
+    "frontend": {
+      "config": {
+        "applicationName": "ORCODE",
+        "defaultLocale": "en",
+        "preferences": {
+          "workbench.colorTheme": "Dark (Theia)",
+          "workbench.colorCustomizations": {
+            "[Dark (Theia)]": {
+              "focusBorder": "#9270E8",
+              "editor.background": "#0B0B0F",
+              "editor.foreground": "#E9E6EF",
+              "editorLineNumber.foreground": "#666271",
+              "editorLineNumber.activeForeground": "#C2A8FF",
+              "editorCursor.foreground": "#C6A9FF",
+              "editor.selectionBackground": "#5B438C66",
+              "editor.inactiveSelectionBackground": "#37304488",
+              "editor.lineHighlightBackground": "#15131B",
+              "editorGutter.background": "#0B0B0F",
+              "editorWidget.background": "#17151D",
+              "editorWidget.border": "#3A3344",
+              "sideBar.background": "#101014",
+              "sideBar.foreground": "#D0CCD8",
+              "sideBar.border": "#27232D",
+              "activityBar.background": "#0A0A0D",
+              "activityBar.foreground": "#C9B5FF",
+              "activityBar.inactiveForeground": "#85808E",
+              "titleBar.activeBackground": "#111115",
+              "titleBar.activeForeground": "#ECE8F2",
+              "statusBar.background": "#181420",
+              "statusBar.foreground": "#C6B6FF",
+              "panel.background": "#101014",
+              "panel.border": "#292531",
+              "tab.activeBackground": "#18161D",
+              "tab.activeForeground": "#F1EDF5",
+              "tab.inactiveBackground": "#111115",
+              "tab.inactiveForeground": "#A19CAA",
+              "list.activeSelectionBackground": "#382A52",
+              "list.activeSelectionForeground": "#F4F0FA",
+              "list.hoverBackground": "#FFFFFF12",
+              "input.background": "#17151D",
+              "input.foreground": "#E9E6EF",
+              "input.border": "#383240",
+              "dropdown.background": "#17151D",
+              "dropdown.foreground": "#E9E6EF",
+              "button.background": "#6546AE",
+              "button.foreground": "#FFFFFF",
+              "button.hoverBackground": "#7658BE"
+            }
+          },
+          "editor.tokenColorCustomizations": {
+            "[Dark (Theia)]": {
+              "textMateRules": [
+                { "scope": ["comment", "punctuation.definition.comment"], "settings": { "foreground": "#858091", "fontStyle": "italic" } },
+                { "scope": ["keyword", "storage", "storage.type"], "settings": { "foreground": "#C8AAFF" } },
+                { "scope": ["string", "constant.character.escape"], "settings": { "foreground": "#A7D9B9" } },
+                { "scope": ["entity.name.function", "support.function"], "settings": { "foreground": "#91C9FF" } },
+                { "scope": ["variable", "entity.name.variable", "variable.parameter"], "settings": { "foreground": "#E9E6EF" } },
+                { "scope": ["constant.numeric", "constant.language"], "settings": { "foreground": "#F0C98F" } },
+                { "scope": ["entity.name.type", "support.type", "support.class"], "settings": { "foreground": "#7DD7CF" } }
+              ]
+            }
+          },
+          "javascript.validate.enable": true,
+          "typescript.validate.enable": true,
+          "python.analysis.typeCheckingMode": "basic",
+          "php.validate.enable": false,
+          "php.suggest.basic": false,
+          "editor.suggestOnTriggerCharacters": true,
+          "editor.quickSuggestions": {
+            "other": true,
+            "comments": false,
+            "strings": true
+          },
+          "emmet.triggerExpansionOnTab": true,
+          "emmet.showExpandedAbbreviation": "always",
+          "intelephense.diagnostics.enable": true,
+          "intelephense.diagnostics.run": "onType"
+        }
+      }
+    }
+  },
+  "theiaPluginsDir": "../plugins",
+  "theiaPlugins": {
+    "vscode.typescript-language-features": "https://open-vsx.org/api/vscode/typescript-language-features/1.95.3/file/vscode.typescript-language-features-1.95.3.vsix",
+    "vscode.html-language-features": "https://open-vsx.org/api/vscode/html-language-features/1.95.3/file/vscode.html-language-features-1.95.3.vsix",
+    "vscode.css-language-features": "https://open-vsx.org/api/vscode/css-language-features/1.95.3/file/vscode.css-language-features-1.95.3.vsix",
+    "vscode.javascript": "https://open-vsx.org/api/vscode/javascript/1.95.3/file/vscode.javascript-1.95.3.vsix",
+    "vscode.typescript": "https://open-vsx.org/api/vscode/typescript/1.95.3/file/vscode.typescript-1.95.3.vsix",
+    "vscode.html": "https://open-vsx.org/api/vscode/html/1.95.3/file/vscode.html-1.95.3.vsix",
+    "vscode.css": "https://open-vsx.org/api/vscode/css/1.95.3/file/vscode.css-1.95.3.vsix",
+    "vscode.emmet": "https://open-vsx.org/api/vscode/emmet/1.95.3/file/vscode.emmet-1.95.3.vsix",
+    "vscode.python": "https://open-vsx.org/api/vscode/python/1.95.3/file/vscode.python-1.95.3.vsix",
+    "vscode.php": "https://open-vsx.org/api/vscode/php/1.95.3/file/vscode.php-1.95.3.vsix",
+    "ms-pyright.pyright": "https://open-vsx.org/api/ms-pyright/pyright/1.1.402/file/ms-pyright.pyright-1.1.402.vsix",
+    "bmewburn.vscode-intelephense-client": "https://open-vsx.org/api/bmewburn/vscode-intelephense-client/1.18.5/file/bmewburn.vscode-intelephense-client-1.18.5.vsix"
+  }
+}

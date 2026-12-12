@@ -1,0 +1,74 @@
+.orcode-workbench #theia-top-panel:has(.orcode-desktop-navigation) {
+    display: flex;
+    align-items: center;
+}
+
+.orcode-workbench #theia-top-panel:has(.orcode-desktop-navigation).lm-mod-hidden {
+    display: none;
+}
+
+.orcode-workbench .orcode-desktop-navigation {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+    order: 2;
+    margin-inline: 12px;
+    padding-inline-start: 8px;
+    -webkit-app-region: no-drag;
+}
+
+.orcode-workbench #theia-top-panel [id="theia:menubar"] { order: 1; flex: 0 0 auto; }
+.orcode-workbench #theia-drag-panel { order: 3; flex: 1; }
+.orcode-workbench #window-controls { order: 4; }
+.orcode-page-mode #theia-top-panel .lm-MenuBar,
+.orcode-page-mode #theia-custom-title { display: none; }
+.orcode-page-mode #theia-main-content-panel,
+.orcode-page-mode #theia-left-right-split-panel,
+.orcode-page-mode #theia-statusBar { visibility: hidden; pointer-events: none; }
+
+.orcode-desktop-page-host {
+    position: absolute !important;
+    inset: var(--orcode-page-top, 32px) 0 0 !important;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #0b0b0b;
+}
+
+.orcode-desktop-page-host.lm-mod-hidden { display: none; }
+.orcode-desktop-page-host > .lm-Widget {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+[id="orcode-learning.widget"]:focus { outline: none; }
+.orcode-desktop-page-host .orcode-academy--home > .orcode-academy__topbar { display: none; }
+
+.orcode-desktop-navigation button {
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: #ccc;
+    padding: 2px 7px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.orcode-desktop-navigation button:hover,
+.orcode-desktop-navigation button:focus-visible,
+.orcode-desktop-navigation button[aria-current="page"] {
+    background: #303030;
+    color: #fff;
+}
+
+.orcode-desktop-navigation button:focus-visible {
+    outline: 1px solid #e4e4e4;
+    outline-offset: -1px;
+}

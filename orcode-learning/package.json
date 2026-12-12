@@ -1,0 +1,40 @@
+{
+  "name": "orcode-learning",
+  "keywords": [
+    "theia-extension"
+  ],
+  "version": "0.0.0",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "dependencies": {
+    "@theia/core": "1.76.0",
+    "@theia/editor": "1.76.0",
+    "@theia/filesystem": "1.76.0",
+    "@theia/navigator": "1.76.0",
+    "@theia/task": "1.76.0",
+    "@theia/terminal": "1.76.0",
+    "@theia/workspace": "1.76.0",
+    "markdown-it": "^14.3.3"
+  },
+  "devDependencies": {
+    "rimraf": "^5.0.0",
+    "@types/markdown-it": "^14.2.0",
+    "typescript": "~5.4.5"
+  },
+  "scripts": {
+    "prepare": "npm run clean && npm run build",
+    "clean": "rimraf lib",
+    "build": "tsc && node scripts/copy-browser-assets.js && node ../scripts/build-tailwind.cjs",
+    "test": "npm run build && node scripts/test-academy-progress.cjs && node scripts/test-orcode-core.cjs && node scripts/test-local-model-validation.cjs && node scripts/test-device-storage-migration.cjs && node scripts/test-orcode-kernel.cjs && node scripts/test-chat-markdown.cjs",
+    "watch": "tsc -w"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/orcode-learning-frontend-module",
+        "backend": "lib/node/orcode-local-model-module",
+      "electronMain": "lib/electron-main/orcode-electron-main-module"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "private": true,
+  "engines": {
+    "node": ">=22.12",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "build:browser": "npm --prefix orcode-learning run build && npm --prefix browser-app run bundle",
+    "build:electron": "npm --prefix orcode-learning run build && npm --prefix electron-app run bundle",
+    "download:plugins": "node scripts/download-plugins.js",
+    "prepare": "lerna run prepare",
+    "postinstall": "theia check:theia-version",
+    "start:browser": "node scripts/start-theia.js browser",
+    "start:electron": "node scripts/start-theia.js electron",
+    "build:orcode": "npm --prefix orcode-learning run build && node scripts/build-orcode-shell.cjs",
+    "build:desktop": "npm run build:orcode && node scripts/build-desktop-theia.cjs",
+    "validate:workshops": "node scripts/validate-workshops.cjs",
+    "start:orcode": "npm run build:desktop && electron orcode-shell",
+    "test:openrouter": "node --test openrouter/test/client.test.cjs",
+    "test:googleai": "node --test google-ai/test/client.test.cjs",
+    "test:journey-workspace": "node --test orcode-shell/test/journey-task-workspace.test.cjs",
+    "test:task-execution": "node --test orcode-shell/test/task-code-runner.test.cjs",
+    "test:task-layout": "node --test orcode-shell/test/task-workspace-layout.test.cjs",
+    "openrouter:models": "node openrouter/scripts/check-connection.cjs",
+    "openrouter:chat": "node openrouter/scripts/check-connection.cjs --chat",
+    "openrouter:test-ui": "node openrouter/build-ui.cjs && node openrouter/server.cjs",
+    "test:sqlite-migration": "npm --prefix orcode-learning run build && node scripts/test-device-sqlite-migration.cjs",
+    "watch:browser": "lerna run --parallel watch --ignore electron-app",
+    "watch:electron": "lerna run --parallel watch --ignore browser-app"
+  },
+  "devDependencies": {
+    "ajv": "^6.15.0",
+    "@tailwindcss/cli": "^4.3.0",
+    "electron": "45.1.0",
+    "esbuild": "0.28.2",
+    "lerna": "^8.2.4",
+    "tailwindcss": "^4.3.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.2.0"
+  },
+  "workspaces": [
+    "orcode-learning",
+    "browser-app",
+    "electron-app"
+  ],
+  "name": "orcode-theia"
+}
